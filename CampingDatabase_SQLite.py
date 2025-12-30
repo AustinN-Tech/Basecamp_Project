@@ -7,6 +7,11 @@ import logging
 from datetime import datetime
 from PyQt6.QtWidgets import QMessageBox
 
+"""Notes: 
+    * Move lists/dictionaries/type maps to seperate file and import them to clear up code
+    * Add decorators to get rid of repetitive code (Example: Error handling decorators)
+"""
+
 logger = logging.getLogger(__name__)
 
 if getattr(sys, 'frozen', False): #checks if running as exe

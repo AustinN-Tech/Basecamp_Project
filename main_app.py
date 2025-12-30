@@ -15,6 +15,14 @@ from PyQt6 import QtWidgets
 from PyQt6.QtWidgets import QMainWindow, QApplication, QTableWidgetItem, QMessageBox, QLabel
 from UI_design import Ui_MainWindow
 
+"""Notes: 
+    * Clear Up EXE code as it is no longer relevant
+    * Rename confusing labels, buttons, tables, icons, etc in PyQt to improve readability
+    * Move functions to seperate function file and import them to clear up code
+    * Add comments explaining functions more clearly
+    * Move lists to seperate file and import them to clear up code
+"""
+
 
 if getattr(sys, 'frozen', False): #checks if running as exe
     direct = os.path.dirname(sys.executable)
