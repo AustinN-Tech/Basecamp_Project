@@ -88,10 +88,13 @@ def start_server():
         server.server_close()
 
 def port_use(port): #detects if port is in use (shouldn't be a problem locally but just in case)
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        result =  s.connect_ex(("localhost", port)) == 0
-        s.close() #closes the socket
-        return result
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            result =  s.connect_ex(("localhost", port)) == 0
+            s.close() #closes the socket
+            return result
+    except KeyboardInterrupt: # error handling to avoid unnessary interrupts
+        pass
 
 if not port_use(PORT): #makes sure port isn't in use
     """

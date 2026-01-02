@@ -1,0 +1,21 @@
+2026-01-02 15:16:54,069 - DEBUG: Logger initialized in main_app.py.
+2026-01-02 15:16:56,723 - INFO: Serving at http://localhost:8001
+2026-01-02 15:16:56,838 - WARNING: Icons directory not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons.
+2026-01-02 15:16:56,848 - WARNING: Icon 'menu-burger.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\menu-burger.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'map.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\map.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'search.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\search.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'list.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\list.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'add.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\add.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'cross.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\cross.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'pencil.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\pencil.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'search.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\search.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'list.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\list.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'add.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\add.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'cross.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\cross.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'pencil.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\pencil.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'campfire.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\campfire.png.
+2026-01-02 15:16:56,848 - WARNING: Icon 'mountains.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\mountains.png.
+2026-01-02 15:16:56,850 - WARNING: Icon 'power.png' not found at c:\Users\austi\Desktop\Git\Camping_Project\src\Icons\power.png.
+2026-01-02 15:17:04,830 - INFO: No results found
+2026-01-02 15:17:07,129 - INFO: Shutting down server...
+2026-01-02 15:17:07,447 - INFO: Server shut down.
