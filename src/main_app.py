@@ -42,8 +42,8 @@ logging.basicConfig(format='%(asctime)s - %(levelname)s: %(message)s', filename=
 logger = logging.getLogger(__name__)
 logger.debug(f"Logger initialized in main_app.py.")
 
-import CampingDatabase_SQLite
-
+import UI_logic
+import database_code
 
 #=== Server Code ===
 """
@@ -147,14 +147,8 @@ class Window(QMainWindow, Ui_MainWindow):
             self.label_20:"add.png",self.label_22:"cross.png", self.label_24:"pencil.png",
             self.label_36:"campfire.png",self.label_38:"mountains.png", self.label_40:"power.png"
         }
-        def set_icons(): #putting the labels/icons in a dictionary makes them easy to loop over, reducing repeated code
-            for label, icon_name in self.labels.items():
-                icon_path = os.path.join(icon_dir, icon_name) #finds the icon path
-                if os.path.exists(icon_path): #makes sure it found the right path
-                    label.setPixmap(QPixmap(icon_path))
-                else:
-                    logger.warning(f"Icon '{icon_name}' not found at {icon_path}.")
-        set_icons()
+
+        UI_logic.set_icons(self.labels, icon_dir)
 
         #dictionary for button names
         self.buttons = {
@@ -245,7 +239,7 @@ class Window(QMainWindow, Ui_MainWindow):
         #comboBox:
         self.comboBox.clear() #clears previous entries
         self.comboBox.addItem("") #adds blank entry
-        self.comboBox.addItems(sorted(CampingDatabase_SQLite.US_States)) #adding states to comboBox
+        self.comboBox.addItems(sorted(database_code.US_States)) #adding states to comboBox
 
         self.pushButton_17.clicked.connect(self.reset_clicked_create) #reset button
         #slider:
@@ -300,7 +294,7 @@ class Window(QMainWindow, Ui_MainWindow):
         #comboBox:
         self.comboBox_3.clear() #clears previous entries
         self.comboBox_3.addItem("") #adds blank space
-        self.comboBox_3.addItems(sorted(CampingDatabase_SQLite.US_States)) #adds states to comboBox
+        self.comboBox_3.addItems(sorted(database_code.US_States)) #adds states to comboBox
 
         #slider:
         self.horizontalSlider_2.setMinimum(1)
@@ -349,7 +343,7 @@ class Window(QMainWindow, Ui_MainWindow):
             name = self.lineEdit.text().strip() #grabs the campsite name from lineEdit
             self.table = self.tableWidget
 
-            data = CampingDatabase_SQLite.item_search(name, type)
+            data = database_code.item_search(name, type)
             if data: #if data is empty, doesn't change index
                 self.stackedWidget.setCurrentIndex(1) #sets index to search w/ tableWidget to show campsite (campsite_search_2)
 
@@ -362,7 +356,7 @@ class Window(QMainWindow, Ui_MainWindow):
             name = self.lineEdit_8.text().strip()
             self.table = self.tableWidget_3
 
-            data = CampingDatabase_SQLite.item_search(name, type)
+            data = database_code.item_search(name, type)
             if data:  # if data is empty, doesn't change index
                 self.stackedWidget.setCurrentIndex(14)
         elif clicked_button == self.pushButton_31 or clicked_button == self.lineEdit_16:
@@ -377,7 +371,7 @@ class Window(QMainWindow, Ui_MainWindow):
             logger.error(f"No {type} name entered")
             return
 
-        data = CampingDatabase_SQLite.item_search(name, type) #you have to be specific when referencing functions from imported code
+        data = database_code.item_search(name, type) #you have to be specific when referencing functions from imported code
 
         header_title = "Search Results"
 
@@ -454,7 +448,7 @@ class Window(QMainWindow, Ui_MainWindow):
             table = self.tableWidget_4
 
 
-        data = CampingDatabase_SQLite.sort_and_filter(column, value, order, type)
+        data = database_code.sort_and_filter(column, value, order, type)
 
         header_title = "Search Results"
 
@@ -489,7 +483,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
         info = [name, state, rating, description, URL, longitude, latitude] #puts all info into 1 variable
 
-        done = CampingDatabase_SQLite.create_item('campsite',info)
+        done = database_code.create_item('campsite',info)
 
         if done: #checks if it success
             self.notification("Campsite Created") #success notification
@@ -510,7 +504,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
         info = [name, state, rating, elevation, ascension, time, description, date, URL, longitude, latitude] #puts all info into 1 variable
 
-        done = CampingDatabase_SQLite.create_item('mountain',info)
+        done = database_code.create_item('mountain',info)
 
         if done:
             self.notification("Mountain Created") #success notification
@@ -547,7 +541,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
         delete = self.delete_confirm(type, name)
         if delete: #if confirmed, delete happens
-            done = CampingDatabase_SQLite.remove_item(name, type)
+            done = database_code.remove_item(name, type)
             if done: self.notification(f"{type.title()}: {name} deleted") #success notification
 
 
@@ -584,7 +578,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 column = "time" #replace_info function only takes time
             new_value = self.lineEdit_18.text().strip()
 
-        modify = CampingDatabase_SQLite.replace_info(name, type, column, new_value)
+        modify = database_code.replace_info(name, type, column, new_value)
         if modify: #to check if edit worked or not
             self.notification(f"{type.capitalize()} {name}: {column.capitalize()} has been updated to {new_value}")
 
@@ -600,7 +594,7 @@ class Window(QMainWindow, Ui_MainWindow):
         else:
             return
 
-        state_total, total, formatted_text, average_ascension, average_elevation = CampingDatabase_SQLite.statistics(type)
+        state_total, total, formatted_text, average_ascension, average_elevation = database_code.statistics(type)
 
         header_title = f"{type.title()}s by State"
 
@@ -628,7 +622,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
             time.sleep(1)
 
-            CampingDatabase_SQLite.make_main_map()
+            database_code.make_main_map()
             file_url = QUrl(f"http://localhost:{PORT}/main_map.html")
             logger.info(f"Loading map from {file_url}")
             self.main_web_view.load(file_url)
