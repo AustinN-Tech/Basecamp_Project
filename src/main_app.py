@@ -128,11 +128,11 @@ class Window(QMainWindow, Ui_MainWindow):
         self.stackedWidget.setCurrentIndex(0) #sets the index to campsite search on startup
 
         if getattr(sys, 'frozen', False): #checks if running as exe (so if run as exe, sys will have the attribute 'frozen')
-            base_dir = os.path.dirname(sys.executable)  # Use the exe directory (where the exe is located)
+            base_dir = os.path.dirname(os.path.dirname(sys.executable))  # Use the exe directory (where the exe is located)
         else:
-            base_dir = os.path.dirname(os.path.abspath(__file__)) #gets the directory the code is running in
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) #gets the main directory of the project
 
-        icon_dir = os.path.join(base_dir, "Icons")
+        icon_dir = os.path.join(base_dir, "assets/icons")
         if not os.path.exists(icon_dir): #verifies that icon folder is joined to base_dir
             logger.warning(f"Icons directory not found at {icon_dir}.")
 
