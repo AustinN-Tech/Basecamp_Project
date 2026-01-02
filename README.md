@@ -19,10 +19,10 @@ I originally got the idea for this application because I was using a website for
 * Interactive Mapping – Visualize locations directly on a map for better trip planning
 * Detailed Statistics –  Find summarized information of campsites/mountains
 
-![Map Page](screenshots/map_page.png)
-![Adding a Mountain](screenshots/mountain_create.png)
-![Displaying Campsites](screenshots/campsite_display.png)
-![Mountain Statistics](screenshots/mountain_stats.png)
+![Map Page](docs/screenshots/map_page.png)
+![Adding a Mountain](docs/screenshots/mountain_create.png)
+![Displaying Campsites](docs/screenshots/campsite_display.png)
+![Mountain Statistics](docs/screenshots/mountain_stats.png)
 
 ## How Its Made:
 1. Early Development: CSV File Storage
@@ -67,9 +67,9 @@ I originally got the idea for this application because I was using a website for
 
 ## Known Bugs:
 1. Local Server Not Closing Properly (Map Won’t Display):
-Sometimes the local server does not close properly when exiting the application. This causes future sessions from displaying the map.
-Solution: Check and close the server manually
-First check if the server is running using this command below in the command prompt:
+Sometimes the local server does not close properly when exiting the application. This causes future sessions from displaying the map.  
+Solution: Check and close the server manually.
+First, check if the server is running using this command below in the command prompt:
 ```bash
 netstat -ano | findstr :8001
 ```
