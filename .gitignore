@@ -1,3 +1,5 @@
 venv/
-_pycache_/
-db/
+src/__pycache__/
+src/_pycache_/
+*.db
+*.log
