@@ -229,8 +229,7 @@ class Window(QMainWindow, Ui_MainWindow):
         #slider map: (used for correlating labels)
         self.slider_label_map = {
             self.horizontalSlider: self.label_31,
-            self.horizontalSlider_2: self.label_52
-        }
+            self.horizontalSlider_2: self.label_52}
 
 
         #Campsite delete functionality:
@@ -343,57 +342,8 @@ class Window(QMainWindow, Ui_MainWindow):
 
         header_title = "Search Results"
 
-        self.populate_table(data, self.table, header_title, type)
+        UI_logic.populate_table(data, self.table, header_title, type)
         if not data: self.no_results() #if data empty, runs no results popup
-
-
-    def populate_table(self, results, table, header_title, type): #to populate different tables
-
-        table.setColumnCount(1)
-
-        if not results: #if there is no results
-            logger.info("No results found")
-
-            #hides the indexes:
-            table.verticalHeader().setVisible(False)
-            table.horizontalHeader().setVisible(False)
-
-            #Resizes table:
-            table.horizontalHeader().setSectionResizeMode(0, QtWidgets.QHeaderView.ResizeMode.Stretch)
-            return
-
-        #making sure headers are visible
-        table.verticalHeader().setVisible(True)
-        table.horizontalHeader().setVisible(True)
-
-        #setting the header to bold:
-        header_font = table.horizontalHeader().font()
-        header_font.setBold(True)
-        table.horizontalHeader().setFont(header_font)
-        table.setHorizontalHeaderLabels([header_title]) #sets header of table
-
-        #row size: changes depending on data type
-        if type == "campsite":
-            table.verticalHeader().setMaximumSectionSize(150)
-        else:
-            table.verticalHeader().setMaximumSectionSize(225)
-
-
-        table.setRowCount(len(results))  # sets row count relative to the data
-        for row, result in enumerate(results): #goes through each result and displays it
-
-            #Result Display:
-            item = QTableWidgetItem(result)
-            item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable) #makes it so it isn't editable
-
-            item.setTextAlignment(Qt.AlignmentFlag.AlignTop) #aligns the results to the top
-            table.setWordWrap(True)
-
-            table.setItem(row, 0, item)
-
-
-        table.resizeRowsToContents()
-        table.horizontalHeader().setSectionResizeMode(0, QtWidgets.QHeaderView.ResizeMode.Stretch) #resizes the contents of the table to the tableWidget
 
     def display_data(self):
         clicked_button = self.sender()
@@ -420,7 +370,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
         header_title = "Search Results"
 
-        self.populate_table(data, table, header_title, type) #populates display tableWidget
+        UI_logic.populate_table(data, table, header_title, type) #populates display tableWidget
         if not data: self.no_results() #if data is empty, runs no results popup
 
     def no_results(self): #no results pop-up
@@ -570,7 +520,7 @@ class Window(QMainWindow, Ui_MainWindow):
             #updating info:
             self.label_60.setText(str(total)) #label displaying camp total
             self.label_61.setText(str(state_total)) #label displaying total states
-            self.populate_table(formatted_text, table, header_title, type) #adds data to table
+            UI_logic.populate_table(formatted_text, table, header_title, type) #adds data to table
         elif type == 'mountain':
             #updating info
             self.label_64.setText(str(total))
@@ -578,7 +528,7 @@ class Window(QMainWindow, Ui_MainWindow):
             self.label_72.setText(str(average_ascension))
             self.label_70.setText(str(average_elevation))
             #need to add elevation average
-            self.populate_table(formatted_text, table, header_title, type)
+            UI_logic.populate_table(formatted_text, table, header_title, type)
 
 
     #map page functions:
