@@ -61,80 +61,41 @@ def page_click(clicked_button, buttons, stackedWidget):
 """ Search Submit:
 ...
 """
-"""
-def search_submit(self): #search button functionality
-    clicked_button = self.sender()
 
-    #These if statements also account for "enter" being pressed in the lineEdits.
-    if clicked_button == self.pushButton_11 or clicked_button == self.lineEdit: #if you search on campsite_search
-        type = 'campsite'
-        name = self.lineEdit.text().strip() #grabs the campsite name from lineEdit
-        self.table = self.tableWidget
+def search_submit(type, search_page, lineEdit, table, stackedWidget): #search button functionality
 
-        data = database_code.item_search(name, type)
-        if data: #if data is empty, doesn't change index
-            self.stackedWidget.setCurrentIndex(1) #sets index to search w/ tableWidget to show campsite (campsite_search_2)
-
-    elif clicked_button == self.pushButton_29 or clicked_button == self.lineEdit_15: #if you search on campsite_search_2 (results are already shown)
-        type = 'campsite'
-        name = self.lineEdit_15.text().strip()
-        self.table = self.tableWidget
-    elif clicked_button == self.pushButton_22 or clicked_button == self.lineEdit_8: #if you search on mountain_search
-        type = 'mountain'
-        name = self.lineEdit_8.text().strip()
-        self.table = self.tableWidget_3
-
-        data = database_code.item_search(name, type)
-        if data:  # if data is empty, doesn't change index
-            self.stackedWidget.setCurrentIndex(14)
-    elif clicked_button == self.pushButton_31 or clicked_button == self.lineEdit_16:
-        type = 'mountain'
-        name = self.lineEdit_16.text().strip()
-        self.table = self.tableWidget_3
+    # validating search types while also setting indexes
+    if type == 'campsite':
+        index = 1
+    elif type == 'mountain':
+        index = 14
     else:
-        logger.error("Button Error")
+        logger.error(f'Wrong Type: Type {type} is not valid.')
         return
 
+    # validating name argument
+    name = lineEdit.text().strip()
     if not name: #checks for blank
         logger.error(f"No {type} name entered")
         return
-
-    data = database_code.item_search(name, type) #you have to be specific when referencing functions from imported code
-
-    header_title = "Search Results"
-
-    self.populate_table(data, self.table, header_title, type)
-    if not data: self.no_results() #if data empty, runs no results popup
-
-
-def search_campsite_submit(clicked_button, lineEdit, lineEdit_15, tableWidget, stackedWidget):
-    if clicked_button == pushButton_11 or clicked_button == lineEdit: #if you search on campsite_search
-        type = 'campsite'
-        name = lineEdit.text().strip() #grabs the campsite name from lineEdit
-        table = tableWidget
-
+    
+    #if you search on default search pages (no results shown) -> search_page 1
+    if search_page == 1: # if you search on default search pages
         data = database_code.item_search(name, type)
         if data: #if data is empty, doesn't change index
-            stackedWidget.setCurrentIndex(1) #sets index to search w/ tableWidget to show campsite (campsite_search_2)
-    elif clicked_button == pushButton_29 or clicked_button == lineEdit_15: #if you search on campsite_search_2 (results are already shown)
-        type = 'campsite'
-        name = lineEdit_15.text().strip()
-        table = tableWidget
+            stackedWidget.setCurrentIndex(index) #sets index to show proper results page
+    elif search_page == 2:
+        pass
     else:
-        logger.error("Button Error")
+        logger.error(f"{type.title()} Search Button Error")
         return
 
-    if not name: #checks for blank
-        logger.error(f"No {type} name entered")
-        return
-
-    data = database_code.item_search(name, type) #you have to be specific when referencing functions from imported code
+    data = database_code.item_search(name, type)
 
     header_title = "Search Results"
 
     populate_table(data, table, header_title, type)
     if not data: no_results() #if data empty, runs no results popup
-"""
 
 def populate_table(results, table, header_title, type): #to populate different tables
     table.setColumnCount(1)
@@ -178,6 +139,12 @@ def populate_table(results, table, header_title, type): #to populate different t
     table.resizeRowsToContents()
     table.horizontalHeader().setSectionResizeMode(0, QtWidgets.QHeaderView.ResizeMode.Stretch) #resizes the contents of the table to the tableWidget
 
+def no_results(): #no results pop-up
+    pop = QMessageBox()
+    pop.setText("No results found")
+    pop.setWindowTitle("No Results")
+    pop.setIcon(QMessageBox.Icon.Information)
+    pop.exec()
     
 """
 def display_data(self):
@@ -207,13 +174,6 @@ def display_data(self):
 
     self.populate_table(data, table, header_title, type) #populates display tableWidget
     if not data: self.no_results() #if data is empty, runs no results popup
-
-def no_results(self): #no results pop-up
-    pop = QMessageBox(self)
-    pop.setText("No results found")
-    pop.setWindowTitle("No Results")
-    pop.setIcon(QMessageBox.Icon.Information)
-    pop.exec()
 
 def reset_clicked_display(self): #reset for display
     clicked_button = self.sender()

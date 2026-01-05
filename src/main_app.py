@@ -249,7 +249,8 @@ class Window(QMainWindow, Ui_MainWindow):
         self.pushButton_22.clicked.connect(self.search_submit) #search clicked
         self.lineEdit_8.returnPressed.connect(self.search_submit) #return pressed
         #mountain search 2:
-        self.pushButton_31.clicked.connect(self.search_submit)
+        self.pushButton_31.clicked.connect(self.search_submit) 
+        # self.pushButton_31.clicked.connect(lambda _, type='mountain', search_page='2': UI_logic.search_submit(type, search_page, self.lineEdit_16)) 
         self.lineEdit_16.returnPressed.connect(self.search_submit)
 
 
@@ -343,7 +344,7 @@ class Window(QMainWindow, Ui_MainWindow):
         header_title = "Search Results"
 
         UI_logic.populate_table(data, self.table, header_title, type)
-        if not data: self.no_results() #if data empty, runs no results popup
+        if not data: UI_logic.no_results() #if data empty, runs no results popup
 
     def display_data(self):
         clicked_button = self.sender()
@@ -371,14 +372,7 @@ class Window(QMainWindow, Ui_MainWindow):
         header_title = "Search Results"
 
         UI_logic.populate_table(data, table, header_title, type) #populates display tableWidget
-        if not data: self.no_results() #if data is empty, runs no results popup
-
-    def no_results(self): #no results pop-up
-        pop = QMessageBox(self)
-        pop.setText("No results found")
-        pop.setWindowTitle("No Results")
-        pop.setIcon(QMessageBox.Icon.Information)
-        pop.exec()
+        if not data: UI_logic.no_results() #if data is empty, runs no results popup
 
     def reset_clicked_display(self): #reset for display
         clicked_button = self.sender()
