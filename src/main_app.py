@@ -179,38 +179,15 @@ class Window(QMainWindow, Ui_MainWindow):
             if button == "exit": #to avoid calling page_click on the exit button
                 pass
             else:
-                button.clicked.connect(self.page_click)
+                button.clicked.connect(lambda _, clicked=button: UI_logic.page_click(clicked, self.buttons, self.stackedWidget))
 
 
         #Page Functionality:
         self.stackedWidget.currentChanged.connect(self.page_reset)  #resets the page if index changes
 
-        # dictionary for page indexes
-        self.page_map = {
-            "campsite_search": 0,
-            "campsite_display": 13,
-            "campsite_create": 3,
-            "campsite_delete": 4,
-            "campsite_modify": 2,
-
-            "mountain_search": 9,
-            "mountain_display": 10,
-            "mountain_create": 12,
-            "mountain_delete": 8,
-            "mountain_modify": 6,
-
-            "campsite_statistics": 11,
-            "mountain_statistics": 5,
-            "map_page": 7,
-
-            # campsite_search_2 = 1,
-            # mountain_search_2 = 14,
-        }
-
         # table stylesheets:
         self.tables = [self.tableWidget, self.tableWidget_5, self.tableWidget_6,
-                       self.tableWidget_4, self.tableWidget_2, self.tableWidget_3
-                       ]
+                       self.tableWidget_4, self.tableWidget_2, self.tableWidget_3]
         for table in self.tables:  # adds black border on all tables
             table.setStyleSheet("QTableWidget { border: 1px solid black; }")
 
@@ -322,15 +299,6 @@ class Window(QMainWindow, Ui_MainWindow):
 
         #Map page functionality:
         self.stackedWidget.currentChanged.connect(self.load_main_map) #if index == map_page, then the map loads
-
-    #Sidebar button clicking functionality:
-    def page_click(self):
-        clicked_button = self.sender()
-
-        for key, button in self.buttons.items(): #changing the page index according to the button clicked
-            if button == clicked_button:
-                self.stackedWidget.setCurrentIndex(self.page_map[key])
-                break
 
 
     #displaying info functions:

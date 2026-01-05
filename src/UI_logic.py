@@ -15,24 +15,47 @@ logger = logging.getLogger(__name__)
 ...
 """
 def set_icons(labels, icon_dir): #putting the labels/icons in a dictionary makes them easy to loop over, reducing repeated code
-            for label, icon_name in labels.items():
-                icon_path = os.path.join(icon_dir, icon_name) #finds the icon path
-                if os.path.exists(icon_path): #makes sure it found the right path
-                    label.setPixmap(QPixmap(icon_path))
-                else:
-                    logger.warning(f"Icon '{icon_name}' not found at {icon_path}.")
+    for label, icon_name in labels.items():
+        icon_path = os.path.join(icon_dir, icon_name) #finds the icon path
+        if os.path.exists(icon_path): #makes sure it found the right path
+            label.setPixmap(QPixmap(icon_path))
+        else:
+            logger.warning(f"Icon '{icon_name}' not found at {icon_path}.")
 
+
+# Used in page_click function to map buttons to different pages
+page_map = {
+    "campsite_search": 0,
+    "campsite_display": 13,
+    "campsite_create": 3,
+    "campsite_delete": 4,
+    "campsite_modify": 2,
+
+    "mountain_search": 9,
+    "mountain_display": 10,
+    "mountain_create": 12,
+    "mountain_delete": 8,
+    "mountain_modify": 6,
+
+    "campsite_statistics": 11,
+    "mountain_statistics": 5,
+    "map_page": 7,
+
+    # campsite_search_2 = 1,
+    # mountain_search_2 = 14,
+}
+
+""" Page Click:
+...
 """
 #Sidebar button clicking functionality:
-def page_click(self):
-    clicked_button = self.sender()
-
-    for key, button in self.buttons.items(): #changing the page index according to the button clicked
+def page_click(clicked_button, buttons, stackedWidget):
+    for key, button in buttons.items(): #changing the page index according to the button clicked
         if button == clicked_button:
-            self.stackedWidget.setCurrentIndex(self.page_map[key])
+            stackedWidget.setCurrentIndex(page_map[key])
             break
 
-
+"""
 #displaying info functions:
 def search_submit(self): #search button functionality
     clicked_button = self.sender()
