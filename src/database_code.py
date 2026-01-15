@@ -360,7 +360,7 @@ def item_search(name, type):
         error_type = "Invalid Input"
         error = "Name cannot be empty."
         error_popup(error_type, error)
-        return
+        return 'nothing_entered'
 
     try:
         with conn:

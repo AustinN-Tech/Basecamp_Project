@@ -54,3 +54,38 @@
 
 #     table.resizeRowsToContents()
 #     table.horizontalHeader().setSectionResizeMode(0, QtWidgets.QHeaderView.ResizeMode.Stretch) #resizes the contents of the table to the tableWidget
+
+# def search_submit(type, search_page, lineEdit, table, stackedWidget): #search button functionality
+
+#     # validating search types while also setting indexes
+#     if type == 'campsite':
+#         index = 1
+#     elif type == 'mountain':
+#         index = 14
+#     else:
+#         logger.error(f'Wrong Type: Type {type} is not valid.')
+#         return
+
+#     # validating name argument
+#     name = lineEdit.text().strip()
+#     if not name: #checks for blank
+#         logger.error(f"No {type} name entered")
+#         return
+    
+#     #if you search on default search pages (no results shown) -> search_page 1
+#     if search_page == 1: # if you search on default search pages
+#         data = database_code.item_search(name, type)
+#         if data: #if data is empty, doesn't change index
+#             stackedWidget.setCurrentIndex(index) #sets index to show proper results page
+#     elif search_page == 2:
+#         pass
+#     else:
+#         logger.error(f"{type.title()} Search Button Error")
+#         return
+
+#     data = database_code.item_search(name, type)
+
+#     header_title = "Search Results"
+
+#     populate_table(data, table, header_title, type)
+#     if not data: no_results() #if data empty, runs no results popup

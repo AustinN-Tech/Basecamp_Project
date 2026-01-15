@@ -246,12 +246,11 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
         #Mountain search functionality:
-        self.pushButton_22.clicked.connect(self.search_submit) #search clicked
-        self.lineEdit_8.returnPressed.connect(self.search_submit) #return pressed
+        self.pushButton_22.clicked.connect(lambda _, category='mountain', search_page=1: UI_logic.search_submit(category, search_page, self.lineEdit_8, self.tableWidget_3, self.stackedWidget)) 
+        self.lineEdit_8.returnPressed.connect(lambda category='mountain', search_page=1: UI_logic.search_submit(category, search_page, self.lineEdit_8, self.tableWidget_3, self.stackedWidget)) 
         #mountain search 2:
-        self.pushButton_31.clicked.connect(self.search_submit) 
-        # self.pushButton_31.clicked.connect(lambda _, type='mountain', search_page='2': UI_logic.search_submit(type, search_page, self.lineEdit_16)) 
-        self.lineEdit_16.returnPressed.connect(self.search_submit)
+        self.pushButton_31.clicked.connect(lambda _, category='mountain', search_page=2: UI_logic.search_submit(category, search_page, self.lineEdit_16, self.tableWidget_3, self.stackedWidget)) 
+        self.lineEdit_16.returnPressed.connect(lambda category='mountain', search_page=2: UI_logic.search_submit(category, search_page, self.lineEdit_16, self.tableWidget_3, self.stackedWidget))
 
 
         #Mountain display functionality:

@@ -61,7 +61,6 @@ def page_click(clicked_button, buttons, stackedWidget):
 """ Search Submit:
 ...
 """
-
 def search_submit(type, search_page, lineEdit, table, stackedWidget): #search button functionality
 
     # validating search types while also setting indexes
@@ -70,19 +69,23 @@ def search_submit(type, search_page, lineEdit, table, stackedWidget): #search bu
     elif type == 'mountain':
         index = 14
     else:
-        logger.error(f'Wrong Type: Type {type} is not valid.')
+        logger.error(f"Wrong Type: Type {type} is not valid. Choose 'campsite' or 'mountain'. ")
+        return
+    
+    if search_page not in [1, 2]:
+        logger.error(f'Incorrect Search Page Index: {search_page} is not valid. Choose numbers 1 or 2.')
         return
 
     # validating name argument
     name = lineEdit.text().strip()
-    if not name: #checks for blank
-        logger.error(f"No {type} name entered")
-        return
     
-    #if you search on default search pages (no results shown) -> search_page 1
-    if search_page == 1: # if you search on default search pages
-        data = database_code.item_search(name, type)
-        if data: #if data is empty, doesn't change index
+    data = database_code.item_search(name, type)
+    if data == 'nothing_entered':
+        return
+    elif search_page == 1: # if you search on default search pages
+        if not data: #if data is empty, doesn't change index
+            pass
+        else:
             stackedWidget.setCurrentIndex(index) #sets index to show proper results page
     elif search_page == 2:
         pass
@@ -90,12 +93,9 @@ def search_submit(type, search_page, lineEdit, table, stackedWidget): #search bu
         logger.error(f"{type.title()} Search Button Error")
         return
 
-    data = database_code.item_search(name, type)
-
     header_title = "Search Results"
-
     populate_table(data, table, header_title, type)
-    if not data: no_results() #if data empty, runs no results popup
+    if not data: no_results() #if data empty, runs no results popup  
 
 def populate_table(results, table, header_title, type): #to populate different tables
     table.setColumnCount(1)
