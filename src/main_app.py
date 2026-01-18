@@ -193,19 +193,25 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
         #Campsite search functionality:
-        self.pushButton_11.clicked.connect(self.search_submit)
-        self.lineEdit.returnPressed.connect(self.search_submit)
+        """
+        lineEdit = lineEdit for campsite search 1
+        lineEdit_15 = lineEdit for campsite search 2
+        tableWidget = table for both campsite search pages
+        """
+        self.pushButton_11.clicked.connect(lambda _, category='campsite', search_page=1: UI_logic.search_submit(category, search_page, self.lineEdit, self.tableWidget, self.stackedWidget))
+        self.lineEdit.returnPressed.connect(lambda category='campsite', search_page=1: UI_logic.search_submit(category, search_page, self.lineEdit, self.tableWidget, self.stackedWidget))
         #Campsite search 2:
-        self.pushButton_29.clicked.connect(self.search_submit)
-        self.lineEdit_15.returnPressed.connect(self.search_submit) #when return is pressed, it searches
+        self.pushButton_29.clicked.connect(lambda _, category='campsite', search_page=2: UI_logic.search_submit(category, search_page, self.lineEdit_15, self.tableWidget, self.stackedWidget))
+        self.lineEdit_15.returnPressed.connect(lambda category='campsite', search_page=2: UI_logic.search_submit(category, search_page, self.lineEdit_15, self.tableWidget, self.stackedWidget)) #when return is pressed, it searches
 
 
         #Campsite display functionality:
         self.comboBox_5.clear()
         self.comboBox_5.addItems(["Name", "State", "Rating"]) #adding items to column comboBox
 
-        self.pushButton_13.clicked.connect(self.display_data) #if apply button clicked
+        self.pushButton_13.clicked.connect(lambda _, type='campsite': UI_logic.display_data(type, self.comboBox_5, self.comboBox_4, self.lineEdit_5, self.tableWidget_2)) #if apply button clicked
         self.pushButton_20.clicked.connect(self.reset_clicked_display) #resets page if reset clicked
+        self.lineEdit_5.returnPressed.connect(lambda type='campsite': UI_logic.display_data(type, self.comboBox_5, self.comboBox_4, self.lineEdit_5, self.tableWidget_2)) #if enter key pressed in lineEdit (textbox)
 
 
         #Campsite create functionality:
@@ -246,6 +252,11 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
         #Mountain search functionality:
+        """
+        lineEdit_8 = line_edit for mountain search 1
+        lineEdit_16 = line_edit for mountain search 2
+        table_Widget_3 = table for both mountain search pages
+        """
         self.pushButton_22.clicked.connect(lambda _, category='mountain', search_page=1: UI_logic.search_submit(category, search_page, self.lineEdit_8, self.tableWidget_3, self.stackedWidget)) 
         self.lineEdit_8.returnPressed.connect(lambda category='mountain', search_page=1: UI_logic.search_submit(category, search_page, self.lineEdit_8, self.tableWidget_3, self.stackedWidget)) 
         #mountain search 2:
@@ -301,50 +312,6 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
     #displaying info functions:
-    def search_submit(self): #search button functionality
-        clicked_button = self.sender()
-
-        #These if statements also account for "enter" being pressed in the lineEdits.
-        if clicked_button == self.pushButton_11 or clicked_button == self.lineEdit: #if you search on campsite_search
-            type = 'campsite'
-            name = self.lineEdit.text().strip() #grabs the campsite name from lineEdit
-            self.table = self.tableWidget
-
-            data = database_code.item_search(name, type)
-            if data: #if data is empty, doesn't change index
-                self.stackedWidget.setCurrentIndex(1) #sets index to search w/ tableWidget to show campsite (campsite_search_2)
-
-        elif clicked_button == self.pushButton_29 or clicked_button == self.lineEdit_15: #if you search on campsite_search_2 (results are already shown)
-            type = 'campsite'
-            name = self.lineEdit_15.text().strip()
-            self.table = self.tableWidget
-        elif clicked_button == self.pushButton_22 or clicked_button == self.lineEdit_8: #if you search on mountain_search
-            type = 'mountain'
-            name = self.lineEdit_8.text().strip()
-            self.table = self.tableWidget_3
-
-            data = database_code.item_search(name, type)
-            if data:  # if data is empty, doesn't change index
-                self.stackedWidget.setCurrentIndex(14)
-        elif clicked_button == self.pushButton_31 or clicked_button == self.lineEdit_16:
-            type = 'mountain'
-            name = self.lineEdit_16.text().strip()
-            self.table = self.tableWidget_3
-        else:
-            logger.error("Button Error")
-            return
-
-        if not name: #checks for blank
-            logger.error(f"No {type} name entered")
-            return
-
-        data = database_code.item_search(name, type) #you have to be specific when referencing functions from imported code
-
-        header_title = "Search Results"
-
-        UI_logic.populate_table(data, self.table, header_title, type)
-        if not data: UI_logic.no_results() #if data empty, runs no results popup
-
     def display_data(self):
         clicked_button = self.sender()
 
@@ -630,7 +597,6 @@ class Window(QMainWindow, Ui_MainWindow):
         self.lineEdit_10.clear()
         self.lineEdit_21.clear()
         self.lineEdit_22.clear()
-
 
 app = QApplication(sys.argv) #"sys.argv" allows for proper initialization
 app.setApplicationName("CampingDatabaseApp")

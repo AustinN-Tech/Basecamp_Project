@@ -3,3 +3,4 @@ src/__pycache__/
 src/_pycache_/
 *.db
 *.log
+*.html

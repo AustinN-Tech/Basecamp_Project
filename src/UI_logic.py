@@ -146,35 +146,37 @@ def no_results(): #no results pop-up
     pop.setIcon(QMessageBox.Icon.Information)
     pop.exec()
     
+
 """
-def display_data(self):
-    clicked_button = self.sender()
+comboBox_5 <- campsite column
+comboBox_4 <- campsite order
 
-    if clicked_button == self.pushButton_13: #so if its campsite display:
-        type = 'campsite'
-        column = self.comboBox_5.currentText().strip().lower()
-        order = self.comboBox_4.currentText().strip()
-        value = self.lineEdit_5.text().strip()
-        table = self.tableWidget_2
-    else: #if its mountain display
-        type = 'mountain'
+comboBox_6 <- mountain column
+comboBox_7 <- mountain order
 
-        column = self.comboBox_6.currentText().strip().lower()
-        if column == "time taken":
+lineEdit_5 <- campsite lineEdit
+lineEdit_6 <- mountain lineEdit
+
+tableWidget_2 <- campsite table
+tableWidget_4 <- mountain table
+"""
+
+def display_data(type, comboBoxColumn, comboBoxOrder, lineEdit, table):
+
+    column = comboBoxColumn.currentText().strip().lower()
+    if column == "time taken":
             column = "time" #sort_and_filter only takes "time"
+    order = comboBoxOrder.currentText().strip()
+    value = lineEdit.text().strip()
 
-        order = self.comboBox_7.currentText().strip()
-        value = self.lineEdit_6.text().strip()
-        table = self.tableWidget_4
-
-
-    data = CampingDatabase_SQLite.sort_and_filter(column, value, order, type)
+    data = database_code.sort_and_filter(column, value, order, type) # obtain sorted data
 
     header_title = "Search Results"
 
-    self.populate_table(data, table, header_title, type) #populates display tableWidget
-    if not data: self.no_results() #if data is empty, runs no results popup
+    populate_table(data, table, header_title, type) #populates display tableWidget
+    if not data: no_results() #if data is empty, runs no results popup
 
+"""
 def reset_clicked_display(self): #reset for display
     clicked_button = self.sender()
 
